@@ -38,7 +38,7 @@ nav a:hover{color:var(--teal)}
 </style>
 <nav><div class="wrap">
   <span class="logo">租</span><span class="name">學生共享家電租借平台</span>
-  <span class="links"><a href="#find">找家電</a><a href="#how">怎麼租</a><a href="#lend">我要出租</a><a href="#safe">安心保障</a></span>
+  <span class="links"><a href="#find">找家電</a><a href="#how">怎麼租</a><a href="#lend">我要出租</a><a href="#safe">安心保障</a><a href="#top" id="navMe">我的評價</a></span>
 </div></nav>
 
 <style>
@@ -134,7 +134,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
   <h2>怎麼租？</h2>
   <div class="flow">
     <div><b>1</b><h3>找家電</h3><p>看附近同學有什麼</p></div>
-    <div><b>2</b><h3>付款</h3><p>租金 80 元起</p></div>
+    <div><b>2</b><h3>付款</h3><p>信用卡、LINE Pay、Apple Pay 都能付</p></div>
     <div><b>3</b><h3>校內面交</h3><p>商館一樓大廳拿</p></div>
     <div><b>4</b><h3>還家電</h3><p>錄影確認，押金就退</p></div>
   </div>
@@ -174,14 +174,15 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
 <section class="band lend" id="lend"><div class="wrap">
   <div>
     <h2>家電放著不用？<br>租給同學賺零用錢</h2>
-    <p class="lede" style="color:var(--ink);font-size:19px">拍照上架，有人租就有零用錢。</p>
-    <div class="cta"><button class="btn" id="listBtn">我要上架</button></div>
+    <p class="lede" style="color:var(--ink);font-size:19px">拍照上架，有人租就有零用錢。<br>家電壞了，押金不夠賠的部分，<b>平台先賠給你</b>。</p>
+    <div class="cta"><button class="btn" id="listBtn">我要上架</button><button class="btn alt" id="lendTab">看我的出租</button></div>
     
   </div>
-  <div class="earn" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center">
+  <div class="earn" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center">
     <div><div class="ic" style="width:72px;height:72px;margin:0 auto;border-radius:18px;background:var(--orgp);display:grid;place-items:center"><svg viewBox="0 0 48 48" width="40" height="40"><rect x="6" y="12" width="36" height="26" rx="6" fill="var(--ink)"/><circle cx="24" cy="25" r="8" fill="var(--orgp)"/><circle cx="24" cy="25" r="4" fill="var(--ink)"/><rect x="14" y="8" width="10" height="6" rx="2" fill="var(--ink)"/></svg></div><div style="margin-top:6px;font-weight:700">拍照上架</div></div>
     <div><div class="ic" style="width:72px;height:72px;margin:0 auto;border-radius:18px;background:var(--orgp);display:grid;place-items:center"><svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 4c8 0 14 6 14 14 0 10-14 26-14 26S10 28 10 18C10 10 16 4 24 4z" fill="var(--teal)"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg></div><div style="margin-top:6px;font-weight:700">校內面交</div></div>
     <div><div class="ic" style="width:72px;height:72px;margin:0 auto;border-radius:18px;background:var(--orgp);display:grid;place-items:center"><svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="18" fill="#f5b428"/><circle cx="24" cy="24" r="13" fill="none" stroke="#ffe08a" stroke-width="2.5"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">$</text></svg></div><div style="margin-top:6px;font-weight:700">收錢</div></div>
+    <div><div class="ic" style="width:72px;height:72px;margin:0 auto;border-radius:18px;background:var(--orgp);display:grid;place-items:center"><svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 4 40 10v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="var(--teal)"/><path d="m16 24 6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="margin-top:6px;font-weight:700">壞了平台先賠</div></div>
   </div>
 </div></section>
 
@@ -198,7 +199,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
   <h2>租得安心</h2>
   <div class="grid">
     <div><svg viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="var(--teal)"/><path d="m16 24 6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>押金還完就退</h3><p>押金不會被扣，還了就退。</p></div>
-    <div><svg viewBox="0 0 48 48"><rect x="5" y="12" width="28" height="24" rx="5" fill="var(--org)"/><path d="m33 20 10-6v20l-10-6z" fill="var(--org)"/><circle cx="12" cy="19" r="3" fill="#fff"/></svg><h3>錄影確認</h3><p>還的時候錄一段影片，誰都不吃虧。</p></div>
+    <div><svg viewBox="0 0 48 48"><rect x="5" y="12" width="28" height="24" rx="5" fill="var(--org)"/><path d="m33 20 10-6v20l-10-6z" fill="var(--org)"/><circle cx="12" cy="19" r="3" fill="#fff"/></svg><h3>錄影確認</h3><p>還的時候錄一段影片，弄壞的人要負責賠償，誰都不吃虧。</p></div>
     <div><svg viewBox="0 0 48 48"><path d="M24 4c8 0 14 6 14 14 0 10-14 26-14 26S10 28 10 18C10 10 16 4 24 4z" fill="var(--teal)"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg><h3>校內面交</h3><p>不用給地址，在學校就能拿。</p></div>
     <div><svg viewBox="0 0 48 48"><path d="m24 5 5.6 12 13 1.4-9.7 8.8 2.8 12.8L24 33.4 12.3 40l2.8-12.8-9.7-8.8 13-1.4z" fill="#f5b428"/></svg><h3>看評價再租</h3><p>每次都能互相評分。</p></div>
   </div>
@@ -230,6 +231,8 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
   <label for="nm" id="nmL">取個名字</label>
   <input type="text" id="nm" placeholder="例如：九成新氣炸鍋" maxlength="20">
   <div id="oth" hidden><label for="pr">大概多少錢買的？</label><input type="text" id="pr" inputmode="numeric" placeholder="例如：1500"></div>
+  <label>誰可以租？</label>
+  <div class="kinds" id="whoS" style="grid-template-columns:minmax(0,1fr)"></div>
   <label for="pf">放一張照片（可不放）</label>
   <label class="photo" for="pf" id="pv" style="margin:0;font-weight:400">點這裡選照片</label>
   <input type="file" id="pf" accept="image/*" hidden>
@@ -267,13 +270,13 @@ blender:'<svg viewBox="0 0 64 64" width="70%" height="70%"><path d="M18 8h28l-4 
 other:'<svg viewBox="0 0 64 64" width="70%" height="70%"><rect x="20" y="8" width="24" height="26" rx="8" fill="currentColor"/><rect x="25" y="2" width="4" height="10" rx="2" fill="currentColor"/><rect x="35" y="2" width="4" height="10" rx="2" fill="currentColor"/><path d="M32 34v12c0 6-6 10-12 10" stroke="var(--org)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'});
 const ITEMS=[
 {id:'i1',k:'iron',cat:'衣物',name:'蒸氣熨斗',m:750,dep:300,dist:'約 300 公尺',who:'會計系大三'},
-{id:'i2',k:'fryer',cat:'廚房',name:'氣炸鍋 4L',m:1200,dep:500,dist:'約 600 公尺',who:'經濟系大二'},
-{id:'i3',k:'vac',cat:'清潔',name:'無線吸塵器',m:1500,dep:600,dist:'約 1 公里',who:'資工系大四'},
-{id:'i4',k:'dehum',cat:'清潔',name:'除濕機 6L',m:2500,dep:1000,dist:'約 800 公尺',who:'英文系大三'},
-{id:'i5',k:'fan',cat:'季節',name:'電風扇',m:900,dep:350,dist:'約 400 公尺',who:'企管系大二'},
+{id:'i2',k:'fryer',cat:'廚房',name:'氣炸鍋 4L',m:1200,dep:300,dist:'約 600 公尺',who:'經濟系大二'},
+{id:'i3',k:'vac',cat:'清潔',name:'無線吸塵器',m:1500,dep:300,lim:2,dist:'約 1 公里',who:'資工系大四'},
+{id:'i4',k:'dehum',cat:'清潔',name:'除濕機 6L',m:2500,dep:300,lim:1,dist:'約 800 公尺',who:'英文系大三'},
+{id:'i5',k:'fan',cat:'季節',name:'電風扇',m:900,dep:300,dist:'約 400 公尺',who:'企管系大二'},
 {id:'i6',k:'dryer',cat:'衣物',name:'大風量吹風機',m:800,dep:300,dist:'約 500 公尺',who:'建築系大四'}];
 const CATS=['全部','衣物','廚房','清潔','季節','其他'];
-const KINDS=[{k:'iron',n:'熨斗',cat:'衣物',dep:300},{k:'dryer',n:'吹風機',cat:'衣物',dep:300},{k:'fryer',n:'氣炸鍋',cat:'廚房',dep:500},{k:'cooker',n:'電鍋',cat:'廚房',dep:500},{k:'kettle',n:'快煮壺',cat:'廚房',dep:200},{k:'micro',n:'微波爐',cat:'廚房',dep:800},{k:'blender',n:'果汁機',cat:'廚房',dep:400},{k:'vac',n:'吸塵器',cat:'清潔',dep:600},{k:'dehum',n:'除濕機',cat:'清潔',dep:1000},{k:'fan',n:'電風扇',cat:'季節',dep:350},{k:'heater',n:'電暖器',cat:'季節',dep:600},{k:'other',n:'其他',cat:'其他',dep:0}];
+const KINDS=[{k:'iron',n:'熨斗',cat:'衣物',dep:300},{k:'dryer',n:'吹風機',cat:'衣物',dep:300},{k:'fryer',n:'氣炸鍋',cat:'廚房',dep:300},{k:'cooker',n:'電鍋',cat:'廚房',dep:300},{k:'kettle',n:'快煮壺',cat:'廚房',dep:200},{k:'micro',n:'微波爐',cat:'廚房',dep:300},{k:'blender',n:'果汁機',cat:'廚房',dep:300},{k:'vac',n:'吸塵器',cat:'清潔',dep:300},{k:'dehum',n:'除濕機',cat:'清潔',dep:300},{k:'fan',n:'電風扇',cat:'季節',dep:300},{k:'heater',n:'電暖器',cat:'季節',dep:300},{k:'other',n:'其他',cat:'其他',dep:0}];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic=(x,big)=>x.img&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.img)?`<img class="ph" src="${x.img}" alt="">`:(big?IC[x.k].replace('70%','46%').replace('70%','46%'):IC[x.k]);
 const MINE_KEY='rental-mine-v1';
@@ -286,12 +289,52 @@ const fmt=n=>n.toLocaleString('zh-TW');
 const pad=n=>String(n).padStart(2,'0');
 const today=new Date();
 const DAYS=[1,2,3].map(o=>{const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+o);return{v:`${d.getMonth()+1}/${d.getDate()}`,w:'日一二三四五六'[d.getDay()]};});
-const T=['找家電','租借','面交','歸還','完成'];
+const T=['找家電','租借','付款','面交','歸還','完成'];
+const PAY=[{id:'card',n:'信用卡',d:'押金只凍結額度，還完自動解除',bind:'綁定信用卡'},{id:'line',n:'LINE Pay',d:'押金還完退回 LINE Pay',bind:'連結 LINE Pay'},{id:'apple',n:'Apple Pay',d:'用手機快速付款'}];
 
-let S={step:0,cat:'全部',q:'',item:'i2',day:0,prog:0,stars:0,rated:false,price:1200,uses:2,lItem:'i2',lTimes:8};
+let S={req:0,earned:0,me:false,lendV:false,verified:false,confirm:false,agree:false,pay:'card',paying:false,bound:{card:false,line:false},binding:'',step:0,cat:'全部',q:'',item:'i2',day:0,prog:0,stars:0,rated:false,price:1200,uses:2,lItem:'i2',lTimes:8};
 
 const scrHtml=()=>{
   const it=allItems().find(x=>x.id===S.item)||ITEMS[0];
+  const tab=(cur)=>`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding:6px 6px 14px">${[['find','找家電'],['lend','我的出租'],['me','我的評價']].map(([k,n])=>`<button data-tab="${k}" style="min-height:48px;border:0;background:transparent;color:${cur===k?'var(--teal)':'var(--sub)'};font-weight:${cur===k?900:500};font-size:14px;cursor:pointer;position:relative">${n}${k==='lend'&&S.req===0?'<i style="position:absolute;top:8px;right:18%;width:8px;height:8px;border-radius:50%;background:var(--org)"></i>':''}</button>`).join('')}</div>`;
+  if(S.lendV){
+    const myItems=mine.length?mine:[{name:'氣炸鍋 4L',k:'fryer',dep:300}];
+    const it0=myItems[0];
+    const R=['經濟系大二的同學想租','對方已付款・等待面交','對方已歸還・請驗收影片','已完成'];
+    let card='',btns='';
+    if(S.req===0){card=`<div style="font-weight:900;color:var(--org);font-size:13px">● 新的租借請求</div><div style="font-weight:700;margin-top:4px">${R[0]}你的「${it0.name}」</div><div class="note" style="margin-top:2px">12/20（週日）12:10・商館一樓大廳</div>`;btns=`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn alt" id="reqNo" style="flex:1;min-height:42px">婉拒</button><button class="btn" id="reqOk" style="flex:1;min-height:42px">接受</button></div>`;}
+    else if(S.req===1){card=`<div style="font-weight:700">${R[1]}</div><div class="note">「${it0.name}」・12/20 12:10 商館一樓大廳交給對方</div>`;btns=`<button class="btn alt" id="reqRet" style="width:100%;margin-top:10px;min-height:42px">示範：3 天後對方歸還</button>`;}
+    else if(S.req===2){card=`<div style="font-weight:900;color:var(--org);font-size:13px">● 需要你驗收</div><div style="font-weight:700;margin-top:4px">${R[2]}</div><div class="cam" style="height:130px;margin-top:8px"><span class="rec"><i></i>運作測試影片</span><span style="width:70px;height:70px;color:#fff;display:grid;place-items:center">${pic(it0)}</span></div><p class="note">24 小時內沒有回覆，會自動視為驗收通過。</p>`;btns=`<div style="display:flex;gap:8px;margin-top:6px"><button class="btn alt" id="reqBad" style="flex:1;min-height:42px">有損壞</button><button class="btn" id="reqGood" style="flex:1;min-height:42px">驗收沒問題</button></div>`;}
+    else{card=`<div style="font-weight:700">本次租借${S.bad?'已送平台處理損壞賠償':'已完成'}</div><div class="note">${S.bad?'押金先扣抵，不夠的部分由平台先賠給你。':'押金已退還給對方，收入已入帳。'}</div>`;btns=`<button class="btn alt" id="reqNew" style="width:100%;margin-top:10px;min-height:42px">示範：再來一筆請求</button>`;}
+    const b3=`<div class="center" style="background:var(--tealp);border-radius:20px;padding:16px;margin-top:4px"><div class="note" style="margin:0">本學期收入</div><div style="font-size:38px;font-weight:900;color:var(--teal);line-height:1.15">${fmt(S.earned)} 元</div></div>
+    <div style="border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px">${card}${btns}</div>
+    <div style="font-weight:700;margin-top:16px">我上架的家電</div>
+    ${myItems.map(x=>`<div class="item" style="cursor:default"><span class="ic">${pic(x)}</span><span><b>${x.name}</b><small>押金 ${fmt(x.dep)} 元</small></span><span class="p" style="font-size:13px">上架中</span></div>`).join('')}
+    ${mine.length?'':'<p class="note">示範資料，上架後會顯示你的家電。</p>'}`;
+    return `<div class="phone"><div class="scr"><div class="notch"></div><div class="top"><b>我的出租</b></div><div class="body">${b3}</div>${tab('lend')}</div></div>`;
+  }
+  if(S.me){
+    const R=[{n:'氣炸鍋 4L',d:'12/10',s:5,t:'準時歸還'},{n:'蒸氣熨斗',d:'11/28',s:5,t:'家電保持乾淨'},{n:'除濕機 6L',d:'11/15',s:4,t:'溝通友善'}];
+    const dist=[[5,5],[4,1],[3,0],[2,0],[1,0]],tot=6;
+    const b2=`<div class="center" style="margin-top:6px"><div style="width:76px;height:76px;border-radius:50%;background:var(--orgp);margin:0 auto;display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--org)">你</div>
+      <div style="font-size:44px;font-weight:900;line-height:1.1;margin-top:8px">4.8 <span style="color:#f5b428">★</span></div>
+      <div class="note" style="margin-top:2px">共 ${tot} 則評價・租借 6 次・出租 ${mine.length} 件</div></div>
+    <div style="margin-top:14px">${dist.map(([k,c])=>`<div style="display:grid;grid-template-columns:2.2em minmax(0,1fr) 1.5em;gap:8px;align-items:center;font-size:13px;margin:4px 0"><span>${k} ★</span><i style="display:block;height:8px;border-radius:8px;background:var(--line);overflow:hidden"><i style="display:block;height:100%;width:${c/tot*100}%;background:#f5b428"></i></i><span>${c}</span></div>`).join('')}</div>
+    <div style="font-weight:700;margin-top:16px">解鎖進度</div>
+    ${[
+      {ok:true,t:'評價 4 顆星以上',d:'可以租「限 4 星以上」的家電'},
+      {ok:S.verified,t:'完成學生證驗證',d:'可以租「限學生證驗證」的家電'},
+      {ok:false,t:'完成 10 次租借、評價 4.5 以上',d:'可以同時租 3 件家電（現在 1 件）',p:6,n:10}
+    ].map(u=>`<div style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)"><span style="width:26px;height:26px;border-radius:50%;background:${u.ok?'var(--teal)':'var(--line)'};display:grid;place-items:center;color:#fff;font-size:14px;font-weight:900">${u.ok?'✓':''}</span><span><b style="font-size:15px">${u.t}</b><small style="display:block;color:var(--sub);font-size:13px">${u.d}</small>${u.n?`<i style="display:block;height:8px;border-radius:8px;background:var(--line);margin-top:6px;overflow:hidden"><i style="display:block;height:100%;width:${u.p/u.n*100}%;background:var(--teal)"></i></i><small style="color:var(--teal);font-weight:700;font-size:13px">已完成 ${u.p} / ${u.n} 次，再 ${u.n-u.p} 次就解鎖</small>`:''}</span></div>`).join('')}
+    <div style="font-weight:700;margin-top:14px">大家常給你的標籤</div>
+    <div class="chips" style="flex-wrap:wrap">${['準時歸還 5','家電保持乾淨 4','溝通友善 3'].map(x=>`<span class="chip" style="cursor:default;display:inline-grid;place-items:center">${x}</span>`).join('')}</div>
+    <div style="font-weight:700;margin-top:8px">最近的評價</div>
+    ${R.map(r=>`<div class="kv"><span>${r.n}・${r.d}<br><small style="color:var(--sub)">${r.t}</small></span><b style="color:#f5b428">${'★'.repeat(r.s)}<span style="color:var(--line)">${'★'.repeat(5-r.s)}</span></b></div>`).join('')}
+    <div class="kv"><span>學生證驗證</span><b style="color:${S.verified?'var(--teal)':'var(--org)'}">${S.verified?'已驗證':'未驗證'}</b></div>
+    <p class="note">評價 4 顆星以上、通過學生證驗證，就能租到限定資格的家電。評分為示範資料。</p>`;
+    const f2=S.verified?'':`<button class="btn" id="verify">驗證學生證</button>`;
+    return `<div class="phone"><div class="scr"><div class="notch"></div><div class="top"><b>我的評價</b></div><div class="body">${b2}</div>${f2?`<div class="foot" style="padding-bottom:8px">${f2}</div>`:''}${tab('me')}</div></div>`;
+  }
   const top=`<div class="notch"></div><div class="top">${S.step>0?'<button class="back" id="back" aria-label="上一步">‹</button>':'<span class="logo" style="width:34px;height:34px;font-size:18px;border-radius:10px">租</span>'}<b>${T[S.step]}</b></div><div class="steps">${T.map((_,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div>`;
   let b='',f='';
   if(S.step===0){
@@ -302,25 +345,51 @@ const scrHtml=()=>{
     `;
   }else if(S.step===1){
     b=`<div class="big">${pic(it,true)}</div>
-    <h3 style="font-size:22px;margin-top:12px">${it.name}</h3>
+    <h3 style="font-size:22px;margin-top:12px">${it.name}</h3>${it.lim?`<span class="tag" style="${it.lim===2&&!S.verified?"background:var(--orgp);color:var(--org)":""}">限${["","評價 4 顆星以上","學生證已驗證"][it.lim]}的同學・${it.lim===2&&!S.verified?"你還沒驗證學生證":"你符合資格"}</span>`:""}
     <div class="kv"><span>租金</span><b>${RENT} 元 / 3 天</b></div>
     <div class="kv"><span>押金</span><b>${fmt(it.dep)} 元，還完就退</b></div>
     <div style="font-weight:700;margin-top:12px">哪天拿？</div>
     <div class="dates">${DAYS.map((d,i)=>`<button data-day="${i}" class="${i===S.day?'on':''}"><b>${d.v}</b><br>週${d.w}</button>`).join('')}</div>`;
-    f=`<button class="btn" id="next">付 ${RENT} 元租下來</button>`;
+    f=it.lim===2&&!S.verified?`<button class="btn" id="meBtn">先驗證學生證</button>`:`<button class="btn" id="next">下一步：付款</button>`;
+  }else if(S.step===2&&S.confirm){
+    const card=S.pay==='card',pn=PAY.find(x=>x.id===S.pay).n;
+    b=`<h3 style="font-size:20px;margin-top:6px">確認押金</h3>
+    <div class="big" style="height:120px;background:var(--orgp);display:grid;place-items:center"><div class="center"><div style="color:var(--sub);font-size:14px">押金</div><div style="font-size:40px;font-weight:900;color:var(--org);line-height:1.1">${fmt(it.dep)} 元</div></div></div>
+    <div class="kv"><span>今天付款</span><b>${card?RENT+' 元（押金只凍結）':fmt(RENT+it.dep)+' 元（含押金）'}</b></div>
+    <div class="kv"><span>付款方式</span><b>${pn}</b></div>
+    <div class="kv"><span>押金何時退</span><b>${card?'還完自動解除凍結':'還完退回原帳戶'}</b></div>
+    <div style="font-weight:700;margin-top:12px">為什麼要付押金？</div><p class="note" style="margin-top:4px;font-size:14px">家電是同學自己的東西，押金讓出租的同學能安心借你。正常歸還就全額退還；如果弄壞了，要依家電折舊後的價值負責賠償，先從押金扣，不夠的部分從你綁定的付款方式補扣。</p>
+    <button class="item" id="agree" style="grid-template-columns:28px minmax(0,1fr);margin-top:10px;${S.agree?'border:2px solid var(--teal);background:var(--tealp)':''}"><span style="width:24px;height:24px;border-radius:7px;border:2px solid ${S.agree?'var(--teal)':'var(--line)'};background:${S.agree?'var(--teal)':'transparent'};display:grid;place-items:center">${S.agree?'<svg width="14" height="14" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>':''}</span><span><b>我了解並同意押金規則</b></span></button>`;
+    f=S.paying?`<button class="btn" disabled style="opacity:.7">付款處理中…</button>`:`<button class="btn" id="payGo" ${S.agree?'':'disabled style="opacity:.5"'}>${S.agree?'確認付款':'請先勾選同意'}</button>`;
+  }else if(S.step===2&&S.binding){
+    const p=PAY.find(x=>x.id===S.binding);
+    b=`<h3 style="font-size:20px;margin-top:6px">${p.bind}</h3>
+    <div class="big" style="height:130px;background:var(--tealp);font-size:40px;font-weight:900;color:var(--teal)">${p.id==='card'?'信用卡':'LINE Pay'}</div>
+    <p style="margin-top:12px">${p.id==='card'?'綁定一次，之後租借就不用再輸入卡號。卡號會在支付業者的安全頁面輸入，平台不會看到也不會保存。':'連結一次，之後就能用 LINE Pay 一鍵付款。'}</p>
+    <p class="note">示範畫面：實際上線時，按下按鈕會前往${p.id==='card'?'支付業者的安全頁面輸入卡號':' LINE Pay 授權頁面'}。</p>`;
+    f=S.paying?`<button class="btn" disabled style="opacity:.7">處理中…</button>`:`<button class="btn" id="bindGo">${p.bind}</button>`;
   }else if(S.step===2){
+    b=`<h3 style="font-size:20px;margin-top:6px">${it.name}</h3>
+    <div class="kv"><span>租金（3 天）</span><b>${RENT} 元</b></div>
+    <div class="kv"><span>押金（還完就退）</span><b>${fmt(it.dep)} 元</b></div>
+    <div style="font-weight:700;margin:14px 0 6px">付款方式</div>
+    ${PAY.map(p=>{const on=S.pay===p.id,need=p.bind&&!S.bound[p.id];return `<button class="item" data-pay="${p.id}" style="grid-template-columns:28px minmax(0,1fr) auto;${on?'border:2px solid var(--teal);background:var(--tealp)':''}"><span style="width:22px;height:22px;border-radius:50%;border:2px solid ${on?'var(--teal)':'var(--line)'};display:grid;place-items:center">${on?'<i style="width:10px;height:10px;border-radius:50%;background:var(--teal)"></i>':''}</span><span><b>${p.n}</b><small>${need?'尚未'+(p.id==='card'?'綁定':'連結'):p.id==='card'&&S.bound.card?'已綁定・示範卡':p.d}</small></span><span style="font-size:13px;color:var(--teal);font-weight:700">${need?(p.id==='card'?'去綁定':'去連結'):''}</span></button>`}).join('')}
+    <p class="note">示範畫面，不會真的扣款。</p>`;
+    const sel=PAY.find(x=>x.id===S.pay),need=sel.bind&&!S.bound[sel.id];
+    f=S.paying?`<button class="btn" disabled style="opacity:.7">付款處理中…</button>`:need?`<button class="btn" id="bindOpen">先${sel.bind}</button>`:`<button class="btn" id="pay">確認付款 ${RENT} 元</button>`;
+  }else if(S.step===3){
     b=`<div class="map"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="var(--tealp)"/><g stroke="var(--card)" stroke-width="12"><path d="M0 70h300M0 150h300M90 0v200M210 0v200"/></g><rect x="105" y="85" width="90" height="50" rx="8" fill="var(--card)"/><text x="150" y="115" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">商館</text><path d="M150 30c-12 0-20 8-20 19 0 14 20 32 20 32s20-18 20-32c0-11-8-19-20-19z" fill="var(--org)"/><circle cx="150" cy="49" r="7" fill="#fff"/></svg></div>
     <h3 style="font-size:20px;margin-top:12px">商館一樓大廳</h3>
     <div class="kv"><span>取件日</span><b>${DAYS[S.day].v}（週${DAYS[S.day].w}）12:10</b></div>
     <p class="note">拿的時候可以先試開一次。</p>`;
     f=`<button class="btn" id="next">拿到了</button>`;
-  }else if(S.step===3){
+  }else if(S.step===4){
     const done=S.prog>=100;
     b=`<p style="margin:4px 0 10px">錄一段家電正常開機的影片，就完成歸還。</p>
     <div class="cam"><span class="rec"><i></i>REC</span><span style="width:96px;height:96px;color:#fff;display:grid;place-items:center">${pic(it)}</span></div>
     <div class="prog"><i id="pb" style="width:${S.prog}%"></i></div>
-    <p class="note center" id="pt">${done?'影片上傳好了':S.prog>0?'上傳中…':''}</p>`;
-    f=`<button class="btn" id="up" ${S.prog>0?'disabled':''}>錄影並歸還</button>`;
+    <p class="note center" id="pt">${S.wait?'影片已上傳，等待出租同學驗收…':S.prog>0?'上傳中…':''}</p><p class="note center">出租同學確認影片沒問題後，押金就會退回；24 小時內沒回覆，視同驗收通過。</p>`;
+    f=`<button class="btn" id="up" ${S.prog>0?'disabled style="opacity:.7"':''}>${S.wait?'等待驗收中…':S.prog>0?'上傳中…':'錄影並歸還'}</button>`;
   }else{
     b=`<div class="ok"><svg width="44" height="44" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h3 class="center" style="font-size:22px">押金 ${fmt(it.dep)} 元已退回</h3>
@@ -328,7 +397,7 @@ const scrHtml=()=>{
     <div class="stars">${[1,2,3,4,5].map(n=>`<button data-star="${n}" aria-label="${n} 顆星"><svg viewBox="0 0 24 24"><path d="m12 2 2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 16.8 5.9 20.2l1.5-6.7L2.3 8.9l6.8-.7z" fill="${n<=S.stars?'#f5b428':'var(--line)'}"/></svg></button>`).join('')}</div>`;
     f=`<button class="btn" id="next">再租一件</button>`;
   }
-  return `<div class="phone"><div class="scr">${top}<div class="body">${b}</div>${f?`<div class="foot">${f}</div>`:''}</div></div>`;
+  return `<div class="phone"><div class="scr">${top}<div class="body">${b}</div>${f?`<div class="foot">${f}</div>`:''}${S.step===0?tab('find'):''}</div></div>`;
 };
 
 let timer=null;
@@ -341,14 +410,29 @@ const draw=()=>{
 const go=s=>{S.step=s;draw();};
 $('phoneCol').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.id==='back'){if(S.step===3&&S.prog<100){clearInterval(timer);S.prog=0;}go(S.step-1);return;}
+  if(t.dataset.tab){S.me=t.dataset.tab==='me';S.lendV=t.dataset.tab==='lend';if(t.dataset.tab==='find')S.step=0;draw();return;}
+  if(t.id==='meBtn'){S.me=true;S.lendV=false;draw();return;}
+  if(t.id==='reqOk'){S.req=1;draw();toast('已接受，對方付款後會通知你');return;}
+  if(t.id==='reqNo'){S.req=3;S.bad=false;draw();toast('已婉拒這筆請求');return;}
+  if(t.id==='reqRet'){S.req=2;draw();return;}
+  if(t.id==='reqGood'){S.req=3;S.bad=false;S.earned+=68;draw();toast('驗收完成，收入 68 元已入帳');return;}
+  if(t.id==='reqBad'){S.req=3;S.bad=true;S.earned+=68;draw();toast('已通知平台處理損壞');return;}
+  if(t.id==='reqNew'){S.req=0;draw();return;}
+  if(t.id==='verify'){S.verified=true;draw();toast('學生證驗證完成');return;}
+  if(t.id==='back'){if(S.paying)return;if(S.binding){S.binding='';draw();return;}if(S.confirm){S.confirm=false;draw();return;}if(S.step===4&&S.prog<100){clearInterval(timer);S.prog=0;}go(S.step-1);return;}
   if(t.dataset.cat){S.cat=t.dataset.cat;draw();return;}
-  if(t.dataset.item){S.item=t.dataset.item;S.day=0;go(1);return;}
+  if(t.dataset.item){S.item=t.dataset.item;S.day=0;S.confirm=false;go(1);return;}
   if(t.dataset.day){S.day=+t.dataset.day;draw();return;}
+  if(t.dataset.pay){S.pay=t.dataset.pay;const p=PAY.find(x=>x.id===S.pay);if(p.bind&&!S.bound[p.id])S.binding=p.id;draw();return;}
+  if(t.id==='bindOpen'){S.binding=S.pay;draw();return;}
+  if(t.id==='bindGo'){S.paying=true;draw();setTimeout(()=>{S.paying=false;S.bound[S.binding]=true;S.pay=S.binding;S.binding='';draw();toast(S.pay==='card'?'信用卡綁定成功':'LINE Pay 連結成功');},1000);return;}
+  if(t.id==='pay'){S.confirm=true;S.agree=false;draw();return;}
+  if(t.id==='agree'){S.agree=!S.agree;draw();return;}
+  if(t.id==='payGo'){S.paying=true;draw();setTimeout(()=>{S.paying=false;S.confirm=false;S.step=3;draw();toast('付款成功！');},1200);return;}
   if(t.dataset.star){S.stars=+t.dataset.star;draw();return;}
-  if(t.id==='up'){S.prog=1;draw();timer=setInterval(()=>{S.prog=Math.min(100,S.prog+7);if(S.prog>=100){clearInterval(timer);S.step=4;draw();}else{const pb=$('pb');if(pb)pb.style.width=S.prog+'%';}},120);return;}
+  if(t.id==='up'){S.prog=1;draw();timer=setInterval(()=>{S.prog=Math.min(100,S.prog+7);if(S.prog>=100){clearInterval(timer);S.wait=true;draw();setTimeout(()=>{S.wait=false;S.step=5;draw();toast('出租同學已驗收');},1800);}else{const pb=$('pb');if(pb)pb.style.width=S.prog+'%';}},120);return;}
   if(t.id==='next'){
-    if(S.step===4){S.step=0;S.prog=0;S.stars=0;draw();return;}
+    if(S.step===5){S.step=0;S.prog=0;S.stars=0;draw();return;}
     go(S.step+1);
   }
 });
@@ -363,18 +447,23 @@ const drawCats=()=>{
 $('cats').addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t){S.cat=t.dataset.c;drawCats();if(S.step===0)draw();}});
 $('cards').addEventListener('click',e=>{const t=e.target.closest('[data-rent]');if(t){S.item=t.dataset.rent;S.day=0;S.prog=0;S.stars=0;S.rated=false;go(1);$('top').scrollIntoView();}});
 
-let pick=2,img='';
+let pick=2,img='',who=0;
+const WHO=['所有同學','評價 4 顆星以上的同學','已完成學生證驗證的同學'];
+const drawWho=()=>{$('whoS').innerHTML=WHO.map((w,i)=>`<button type="button" data-w="${i}" class="${i===who?'on':''}" style="min-height:46px;justify-content:start;padding:0 14px;font-size:15px">${w}</button>`).join('');};
 const drawKinds=()=>{$('kinds').innerHTML=KINDS.map((k,i)=>`<button type="button" data-k="${i}" class="${i===pick?'on':''}"><span>${IC[k.k]}</span>${k.n}</button>`).join('');
   const o=KINDS[pick].k==='other';$('oth').hidden=!o;$('nmL').textContent=o?'是什麼家電？':'取個名字';$('nm').placeholder=o?'例如：電熨斗燙衣板組':'例如：九成新'+KINDS[pick].n;
-  $('depN').textContent=o?'租金 80 元 / 3 天，押金約為你買的價格四成。':`租金 80 元 / 3 天，押金 ${KINDS[pick].dep} 元，還完就退。`;$('err').textContent='';};
-const openM=()=>{pick=2;img='';$('nm').value='';$('pr').value='';$('pf').value='';$('pv').textContent='點這裡選照片';drawKinds();$('ov').classList.add('on');$('nm').focus();};
+  $('depN').textContent=o?'租金 80 元 / 3 天，押金約為你買的價格四成，最高 300 元。':`租金 80 元 / 3 天，押金 ${KINDS[pick].dep} 元，還完就退。`;$('err').textContent='';};
+const openM=()=>{pick=2;img='';who=0;drawWho();$('nm').value='';$('pr').value='';$('pf').value='';$('pv').textContent='點這裡選照片';drawKinds();$('ov').classList.add('on');$('nm').focus();};
 const closeM=()=>$('ov').classList.remove('on');
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200);};
 $('listBtn').addEventListener('click',openM);
+$('lendTab').addEventListener('click',()=>{S.lendV=true;S.me=false;draw();$('top').scrollIntoView();});
+$('navMe').addEventListener('click',()=>{S.me=true;S.lendV=false;draw();});
 $('mX').addEventListener('click',closeM);
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeM();});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
 ['nm','pr'].forEach(i=>$(i).addEventListener('input',()=>{$('err').textContent='';}));
+$('whoS').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(t){who=+t.dataset.w;drawWho();}});
 $('kinds').addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){pick=+t.dataset.k;drawKinds();}});
 $('pf').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
@@ -389,10 +478,10 @@ $('mOk').addEventListener('click',()=>{
     const p=parseInt($('pr').value.replace(/[^0-9]/g,''),10);
     if(!raw){$('err').textContent='請輸入是什麼家電';$('nm').focus();return;}
     if(!p){$('err').textContent='請輸入大概多少錢買的';$('pr').focus();return;}
-    dep=Math.max(100,Math.round(p*0.4/50)*50);
+    dep=Math.min(300,Math.max(100,Math.round(p*0.4/50)*50));
   }
   const nm=esc(raw||k.n);
-  mine.unshift({id:'m'+Date.now(),k:k.k,cat:k.cat,name:nm,m:0,dep,dist:'你上架的',who:'你',img});
+  mine.unshift({id:'m'+Date.now(),k:k.k,cat:k.cat,name:nm,m:0,dep,dist:'你上架的',who:'你',img,lim:who});
   try{localStorage.setItem(MINE_KEY,JSON.stringify(mine))}catch(e){}
   closeM();S.cat='全部';S.q='';drawCats();if(S.step===0)draw();
   toast('上架成功！已出現在可租清單');
