@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學生共享家電租借平台</title>
+<meta name="claude:search" content="學生之間互相租借家電的簡潔網站原型，可在手機畫面中點完找家電、付款、校內面交、錄影歸還與退押金的流程，另有可租家電清單、出租說明與安心保障。奶油底色配青綠與橘色，像共享租借 App 的產品首頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7ec,#1b1814);--card:light-dark(#ffffff,#26221d);--ink:light-dark(#1e2a3a,#f4ede2);--sub:light-dark(#5d6676,#b9b0a3);--line:light-dark(#eadfcf,#3a342c);--teal:light-dark(#0f9a90,#2cc4b8);--tealp:light-dark(#dcf3f0,#173b37);--org:light-dark(#ff7a45,#ff8a5c);--orgp:light-dark(#ffe6d9,#41281c);--deep:light-dark(#1e2a3a,#0f0d0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.12;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:900}
+.lede{color:var(--sub);max-width:60ch;margin:10px 0 0}
+button,input,select{font:inherit}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible,.item:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.logo{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--teal);color:#fff;font-weight:900;font-size:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .name{font-weight:900;font-size:17px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:8px 6px}
+nav a:hover{color:var(--teal)}
+@media(max-width:640px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+  <span class="logo">租</span><span class="name">學生共享家電租借平台</span>
+  <span class="links"><a href="#find">找家電</a><a href="#how">怎麼租</a><a href="#lend">我要出租</a><a href="#safe">安心保障</a></span>
+</div></nav>
+
+<style>
+.hero{background:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,54px);font-weight:900}
+.hero p.lede{font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.calc{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.calc h3{font-size:18px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0}
+.row output{font-weight:700;text-align:right}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.bars{margin-top:12px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;font-style:normal;height:30px;border-radius:9px;transition:width .3s;min-width:4px;position:relative}
+.bar b{position:absolute;left:10px;top:3px;color:#fff;font-size:14px;white-space:nowrap}
+.save{margin-top:12px;font-size:18px;font-weight:700}
+.save span{color:var(--org);font-size:28px;font-weight:900}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>家電用租的，<br>就夠了。</h1>
+    <p class="lede" style="font-size:19px">跟同學租，一次 80 元起，用完就還。</p>
+    <div class="cta"><a class="btn" href="#find" style="display:inline-grid;place-items:center;text-decoration:none">找家電</a><a class="btn alt" href="#lend" style="display:inline-grid;place-items:center;text-decoration:none">我要出租</a></div>
+  </div>
+
+  <div id="phoneCol"></div>
+</div></header>
+
+<style>
+.phone{width:min(100%,360px);margin:0 auto;background:var(--deep);border-radius:46px;padding:12px;box-shadow:0 30px 60px -30px rgba(30,42,58,.55)}
+.scr{background:var(--card);border-radius:36px;height:640px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.notch{width:110px;height:24px;background:var(--deep);border-radius:0 0 16px 16px;margin:0 auto}
+.top{display:flex;align-items:center;gap:8px;padding:8px 16px 6px}
+.top .back{width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+.top b{font-size:16px}
+.steps{display:flex;gap:4px;padding:0 16px 8px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--teal)}
+.body{flex:1;overflow-y:auto;padding:4px 16px 16px}
+.foot{padding:12px 16px 18px;border-top:1px solid var(--line)}
+.foot .btn{width:100%}
+.search{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:0 12px;height:44px}
+.search input{border:0;background:transparent;color:var(--ink);font-size:16px;width:100%;outline:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.item{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:16px;border:1px solid var(--line);margin-top:8px;background:var(--card);cursor:pointer;width:100%;text-align:left;color:var(--ink)}
+.item .ic{width:58px;height:58px;border-radius:14px;background:var(--orgp);display:grid;place-items:center;color:var(--ink)}
+.item small{display:block;color:var(--sub);font-size:13px}
+.item .p{font-weight:900;color:var(--teal);text-align:right;line-height:1.2}
+.item .p small{font-weight:400}
+.big{height:170px;border-radius:22px;background:var(--orgp);display:grid;place-items:center;margin-top:4px;color:var(--ink)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv span:first-child{color:var(--sub)}
+.kv b{text-align:right}
+.note{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.5}
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.dates button{min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:13px;line-height:1.3}
+.dates button.on{border:2px solid var(--teal);background:var(--tealp)}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:12px 0}
+.tot span:last-child{color:var(--org)}
+.map{height:200px;border-radius:20px;background:var(--tealp);position:relative;overflow:hidden;margin-top:4px}
+.map svg{width:100%;height:100%}
+.cam{height:190px;border-radius:20px;background:#262b35;color:#fff;display:grid;place-items:center;position:relative}
+.cam .rec{position:absolute;left:14px;top:12px;font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center}
+.cam .rec i{width:10px;height:10px;border-radius:50%;background:#ff4d4f;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.prog{height:10px;border-radius:10px;background:var(--line);margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.ok{width:84px;height:84px;border-radius:50%;background:var(--teal);display:grid;place-items:center;margin:18px auto 8px}
+.stars{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.stars button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:4px}
+.center{text-align:center}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--tealp);color:var(--teal);font-weight:700}
+.sample{font-size:13px;color:var(--sub);text-align:center;margin-top:10px}
+</style>
+
+<style>
+.how{background:var(--teal);color:#fff}
+.how .lede{color:#e7fbf8}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.flow div{background:rgba(255,255,255,.12);border-radius:20px;padding:18px}
+.flow b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--teal);font-weight:900}
+.flow h3{font-size:19px;margin:12px 0 6px}
+.flow p{margin:0;font-size:15px;color:#eafaf8}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how" id="how"><div class="wrap">
+  <h2>怎麼租？</h2>
+  <div class="flow">
+    <div><b>1</b><h3>找家電</h3><p>看附近同學有什麼</p></div>
+    <div><b>2</b><h3>付款</h3><p>租金 80 元起</p></div>
+    <div><b>3</b><h3>校內面交</h3><p>商館一樓大廳拿</p></div>
+    <div><b>4</b><h3>還家電</h3><p>錄影確認，押金就退</p></div>
+  </div>
+</div></section>
+
+<style>
+.find .wrap>div.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}
+.card .ic{width:84px;height:84px;border-radius:18px;background:var(--orgp);display:grid;place-items:center;color:var(--ink)}
+.card h3{font-size:18px}
+.card .meta{font-size:14px;color:var(--sub)}
+.card .pr{font-weight:900;color:var(--teal);font-size:18px}
+.card button{margin-top:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--teal);background:transparent;color:var(--teal);font-weight:700;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:900px){.find .wrap>div.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.find .wrap>div.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band find" id="find"><div class="wrap">
+  <h2>現在可以租</h2>
+  <div class="filters" id="cats"></div>
+  <div class="grid" id="cards"></div>
+  <p class="sample" style="text-align:left">示範資料</p>
+</div></section>
+
+<style>
+.lend{background:var(--orgp)}
+.lend .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.earn{background:var(--card);border-radius:24px;padding:22px;border:1px solid var(--line)}
+.earn select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.earn label{font-weight:700;display:block;margin:12px 0 6px}
+.big2{font-size:clamp(34px,5vw,48px);font-weight:900;color:var(--org);line-height:1.1}
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;margin-top:12px;font-size:13px;color:#fff;font-weight:700}
+.split div{display:grid;place-items:center}
+.lend ul{padding-left:20px;margin:14px 0 0}
+.lend li{margin:6px 0}
+@media(max-width:860px){.lend .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lend" id="lend"><div class="wrap">
+  <div>
+    <h2>家電放著不用？<br>租給同學賺零用錢</h2>
+    <p class="lede" style="color:var(--ink);font-size:19px">拍照上架，有人租就有零用錢。</p>
+    <div class="cta"><button class="btn" id="listBtn">我要上架</button></div>
+    <p class="note" id="listMsg" role="status"></p>
+  </div>
+  <div class="earn" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center">
+    <div><div class="ic" style="width:72px;height:72px;margin:0 auto;border-radius:18px;background:var(--orgp);display:grid;place-items:center"><svg viewBox="0 0 48 48" width="40" height="40"><rect x="6" y="12" width="36" height="26" rx="6" fill="var(--ink)"/><circle cx="24" cy="25" r="8" fill="var(--orgp)"/><circle cx="24" cy="25" r="4" fill="var(--ink)"/><rect x="14" y="8" width="10" height="6" rx="2" fill="var(--ink)"/></svg></div><div style="margin-top:6px;font-weight:700">拍照上架</div></div>
+    <div><div class="ic" style="width:72px;height:72px;margin:0 auto;border-radius:18px;background:var(--orgp);display:grid;place-items:center"><svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 4c8 0 14 6 14 14 0 10-14 26-14 26S10 28 10 18C10 10 16 4 24 4z" fill="var(--teal)"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg></div><div style="margin-top:6px;font-weight:700">校內面交</div></div>
+    <div><div class="ic" style="width:72px;height:72px;margin:0 auto;border-radius:18px;background:var(--orgp);display:grid;place-items:center"><svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="18" fill="#f5b428"/><circle cx="24" cy="24" r="13" fill="none" stroke="#ffe08a" stroke-width="2.5"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">$</text></svg></div><div style="margin-top:6px;font-weight:700">收錢</div></div>
+  </div>
+</div></section>
+
+<style>
+.safe .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.safe .grid div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.safe svg{width:44px;height:44px}
+.safe h3{font-size:19px;margin:10px 0 6px}
+.safe p{margin:0;color:var(--sub);font-size:15px}
+@media(max-width:860px){.safe .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.safe .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band safe" id="safe"><div class="wrap">
+  <h2>租得安心</h2>
+  <div class="grid">
+    <div><svg viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="var(--teal)"/><path d="m16 24 6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>押金還完就退</h3><p>押金不會被扣，還了就退。</p></div>
+    <div><svg viewBox="0 0 48 48"><rect x="5" y="12" width="28" height="24" rx="5" fill="var(--org)"/><path d="m33 20 10-6v20l-10-6z" fill="var(--org)"/><circle cx="12" cy="19" r="3" fill="#fff"/></svg><h3>錄影確認</h3><p>還的時候錄一段影片，誰都不吃虧。</p></div>
+    <div><svg viewBox="0 0 48 48"><path d="M24 4c8 0 14 6 14 14 0 10-14 26-14 26S10 28 10 18C10 10 16 4 24 4z" fill="var(--teal)"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg><h3>校內面交</h3><p>不用給地址，在學校就能拿。</p></div>
+    <div><svg viewBox="0 0 48 48"><path d="m24 5 5.6 12 13 1.4-9.7 8.8 2.8 12.8L24 33.4 12.3 40l2.8-12.8-9.7-8.8 13-1.4z" fill="#f5b428"/></svg><h3>看評價再租</h3><p>每次都能互相評分。</p></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#f4ede2}
+footer .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer p{margin:0;color:#c9bfb2;font-size:14px}
+</style>
+<footer class="band"><div class="wrap">
+  <span class="logo">租</span>
+  <div><b>學生共享家電租借平台</b><p>第一組提案原型・示範資料</p></div>
+</div></footer>
+
+<script>
+{
+const IC={
+iron:'<svg viewBox="0 0 64 64" width="70%" height="70%"><path d="M8 46h44V36a12 12 0 0 0-12-12H24z" fill="currentColor"/><rect x="22" y="14" width="30" height="7" rx="3.5" fill="currentColor"/><rect x="40" y="18" width="6" height="8" fill="currentColor"/><rect x="8" y="49" width="44" height="3" rx="1.5" fill="var(--org)"/></svg>',
+fryer:'<svg viewBox="0 0 64 64" width="70%" height="70%"><rect x="14" y="8" width="36" height="48" rx="12" fill="currentColor"/><rect x="20" y="30" width="24" height="18" rx="5" fill="var(--orgp)"/><circle cx="32" cy="18" r="4" fill="var(--org)"/><rect x="26" y="37" width="12" height="4" rx="2" fill="currentColor"/></svg>',
+vac:'<svg viewBox="0 0 64 64" width="70%" height="70%"><path d="M42 6 26 46" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="12" y="44" width="28" height="10" rx="5" fill="currentColor"/><rect x="38" y="4" width="14" height="8" rx="4" fill="var(--org)"/><circle cx="35" cy="26" r="8" fill="currentColor"/></svg>',
+fan:'<svg viewBox="0 0 64 64" width="70%" height="70%"><circle cx="32" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 24c-2-10 6-12 8-6s-6 6-8 6zm0 0c8 6 2 12-3 9s1-9 3-9zm0 0c-9 3-10-5-5-8s5 7 5 8z" fill="var(--org)"/><rect x="30" y="42" width="4" height="12" fill="currentColor"/><rect x="18" y="54" width="28" height="5" rx="2.5" fill="currentColor"/></svg>',
+dehum:'<svg viewBox="0 0 64 64" width="70%" height="70%"><rect x="14" y="6" width="36" height="52" rx="8" fill="currentColor"/><rect x="20" y="12" width="24" height="10" rx="3" fill="var(--orgp)"/><path d="M32 30c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z" fill="var(--org)"/></svg>',
+dryer:'<svg viewBox="0 0 64 64" width="70%" height="70%"><path d="M10 22a14 14 0 0 1 14-14h20a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H24a14 14 0 0 1-14-12z" fill="currentColor"/><circle cx="24" cy="22" r="6" fill="var(--org)"/><path d="M30 34h10l-4 24h-6z" fill="currentColor"/></svg>'};
+const ITEMS=[
+{id:'i1',k:'iron',cat:'衣物',name:'蒸氣熨斗',m:750,dep:300,dist:'約 300 公尺',who:'會計系大三'},
+{id:'i2',k:'fryer',cat:'廚房',name:'氣炸鍋 4L',m:1200,dep:500,dist:'約 600 公尺',who:'經濟系大二'},
+{id:'i3',k:'vac',cat:'清潔',name:'無線吸塵器',m:1500,dep:600,dist:'約 1 公里',who:'資工系大四'},
+{id:'i4',k:'dehum',cat:'清潔',name:'除濕機 6L',m:2500,dep:1000,dist:'約 800 公尺',who:'英文系大三'},
+{id:'i5',k:'fan',cat:'季節',name:'電風扇',m:900,dep:350,dist:'約 400 公尺',who:'企管系大二'},
+{id:'i6',k:'dryer',cat:'衣物',name:'大風量吹風機',m:800,dep:300,dist:'約 500 公尺',who:'建築系大四'}];
+const CATS=['全部','衣物','廚房','清潔','季節'];
+const RENT=80;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('zh-TW');
+const pad=n=>String(n).padStart(2,'0');
+const today=new Date();
+const DAYS=[1,2,3].map(o=>{const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+o);return{v:`${d.getMonth()+1}/${d.getDate()}`,w:'日一二三四五六'[d.getDay()]};});
+const T=['找家電','租借','面交','歸還','完成'];
+
+let S={step:0,cat:'全部',q:'',item:'i2',day:0,prog:0,stars:0,rated:false,price:1200,uses:2,lItem:'i2',lTimes:8};
+
+const scrHtml=()=>{
+  const it=ITEMS.find(x=>x.id===S.item)||ITEMS[0];
+  const top=`<div class="notch"></div><div class="top">${S.step>0?'<button class="back" id="back" aria-label="上一步">‹</button>':'<span class="logo" style="width:34px;height:34px;font-size:18px;border-radius:10px">租</span>'}<b>${T[S.step]}</b></div><div class="steps">${T.map((_,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div>`;
+  let b='',f='';
+  if(S.step===0){
+    const list=ITEMS.filter(x=>(S.cat==='全部'||x.cat===S.cat)&&(!S.q||x.name.includes(S.q)));
+    b=`<div class="search"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><input id="q" placeholder="想租什麼？例如：氣炸鍋" value="${S.q.replace(/"/g,'&quot;')}" aria-label="搜尋家電"></div>
+    <div class="chips">${CATS.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-cat="${c}">${c}</button>`).join('')}</div>
+    ${list.map(x=>`<button class="item" data-item="${x.id}"><span class="ic">${IC[x.k]}</span><span><b>${x.name}</b><small>${x.dist}・押金 ${fmt(x.dep)} 元</small></span><span class="p">${RENT} 元<small>/3 天</small></span></button>`).join('')||'<p class="note center">找不到符合的家電，換個關鍵字試試。</p>'}
+    <p class="sample">示範資料</p>`;
+  }else if(S.step===1){
+    b=`<div class="big">${IC[it.k].replace('70%','46%').replace('70%','46%')}</div>
+    <h3 style="font-size:22px;margin-top:12px">${it.name}</h3>
+    <div class="kv"><span>租金</span><b>${RENT} 元 / 3 天</b></div>
+    <div class="kv"><span>押金</span><b>${fmt(it.dep)} 元，還完就退</b></div>
+    <div style="font-weight:700;margin-top:12px">哪天拿？</div>
+    <div class="dates">${DAYS.map((d,i)=>`<button data-day="${i}" class="${i===S.day?'on':''}"><b>${d.v}</b><br>週${d.w}</button>`).join('')}</div>`;
+    f=`<button class="btn" id="next">付 ${RENT} 元租下來</button>`;
+  }else if(S.step===2){
+    b=`<div class="map"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="var(--tealp)"/><g stroke="var(--card)" stroke-width="12"><path d="M0 70h300M0 150h300M90 0v200M210 0v200"/></g><rect x="105" y="85" width="90" height="50" rx="8" fill="var(--card)"/><text x="150" y="115" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">商館</text><path d="M150 30c-12 0-20 8-20 19 0 14 20 32 20 32s20-18 20-32c0-11-8-19-20-19z" fill="var(--org)"/><circle cx="150" cy="49" r="7" fill="#fff"/></svg></div>
+    <h3 style="font-size:20px;margin-top:12px">商館一樓大廳</h3>
+    <div class="kv"><span>取件日</span><b>${DAYS[S.day].v}（週${DAYS[S.day].w}）12:10</b></div>
+    <p class="note">拿的時候可以先試開一次。</p>`;
+    f=`<button class="btn" id="next">拿到了</button>`;
+  }else if(S.step===3){
+    const done=S.prog>=100;
+    b=`<p style="margin:4px 0 10px">錄一段家電正常開機的影片，就完成歸還。</p>
+    <div class="cam"><span class="rec"><i></i>REC</span><span style="width:96px;height:96px;color:#fff;display:grid;place-items:center">${IC[it.k]}</span></div>
+    <div class="prog"><i id="pb" style="width:${S.prog}%"></i></div>
+    <p class="note center" id="pt">${done?'影片上傳好了':S.prog>0?'上傳中…':''}</p>`;
+    f=`<button class="btn" id="up" ${S.prog>0?'disabled':''}>錄影並歸還</button>`;
+  }else{
+    b=`<div class="ok"><svg width="44" height="44" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 class="center" style="font-size:22px">押金 ${fmt(it.dep)} 元已退回</h3>
+    <div style="text-align:center;margin-top:18px;color:var(--sub)">${S.stars?'謝謝你的評分！':'這次租得如何？'}</div>
+    <div class="stars">${[1,2,3,4,5].map(n=>`<button data-star="${n}" aria-label="${n} 顆星"><svg viewBox="0 0 24 24"><path d="m12 2 2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 16.8 5.9 20.2l1.5-6.7L2.3 8.9l6.8-.7z" fill="${n<=S.stars?'#f5b428':'var(--line)'}"/></svg></button>`).join('')}</div>`;
+    f=`<button class="btn" id="next">再租一件</button>`;
+  }
+  return `<div class="phone"><div class="scr">${top}<div class="body">${b}</div>${f?`<div class="foot">${f}</div>`:''}</div></div>`;
+};
+
+let timer=null;
+const draw=()=>{
+  const col=$('phoneCol'); const hadQ=document.activeElement&&document.activeElement.id==='q';
+  col.innerHTML=scrHtml();
+  if(hadQ){const q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
+  save();
+};
+const go=s=>{S.step=s;draw();};
+$('phoneCol').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='back'){if(S.step===3&&S.prog<100){clearInterval(timer);S.prog=0;}go(S.step-1);return;}
+  if(t.dataset.cat){S.cat=t.dataset.cat;draw();return;}
+  if(t.dataset.item){S.item=t.dataset.item;S.day=0;go(1);return;}
+  if(t.dataset.day){S.day=+t.dataset.day;draw();return;}
+  if(t.dataset.star){S.stars=+t.dataset.star;draw();return;}
+  if(t.id==='up'){S.prog=1;draw();timer=setInterval(()=>{S.prog=Math.min(100,S.prog+7);if(S.prog>=100){clearInterval(timer);S.step=4;draw();}else{const pb=$('pb');if(pb)pb.style.width=S.prog+'%';}},120);return;}
+  if(t.id==='next'){
+    if(S.step===4){S.step=0;S.prog=0;S.stars=0;draw();return;}
+    go(S.step+1);
+  }
+});
+$('phoneCol').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value.trim();draw();}});
+
+// catalogue cards
+const drawCats=()=>{
+  $('cats').innerHTML=CATS.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+  const list=ITEMS.filter(x=>S.cat==='全部'||x.cat===S.cat);
+  $('cards').innerHTML=list.map(x=>`<div class="card"><span class="ic">${IC[x.k]}</span><div><h3>${x.name}</h3><div class="meta">${x.dist}</div><div class="pr">${RENT} 元 / 3 天</div><button data-rent="${x.id}">我要租</button></div></div>`).join('');
+};
+$('cats').addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t){S.cat=t.dataset.c;drawCats();if(S.step===0)draw();}});
+$('cards').addEventListener('click',e=>{const t=e.target.closest('[data-rent]');if(t){S.item=t.dataset.rent;S.day=0;S.prog=0;S.stars=0;S.rated=false;go(1);$('top').scrollIntoView();}});
+
+$('listBtn').addEventListener('click',()=>{$('listMsg').textContent='這是原型示範，上架功能之後開放。';});
+
+function save(){window.claude?.hot?.snapshot?.(()=>({...S,prog:S.prog>=100?100:0}));}
+const start=d=>{
+  if(d&&typeof d==='object')Object.assign(S,d);
+  draw();drawCats();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
