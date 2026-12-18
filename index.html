@@ -93,7 +93,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
 .item small{display:block;color:var(--sub);font-size:13px}
 .item .p{font-weight:900;color:var(--teal);text-align:right;line-height:1.2}
 .item .p small{font-weight:400}
-.big{height:170px;border-radius:22px;background:var(--orgp);display:grid;place-items:center;margin-top:4px;color:var(--ink)}
+.big{height:170px;overflow:hidden;border-radius:22px;background:var(--orgp);display:grid;place-items:center;margin-top:4px;color:var(--ink)}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .kv span:first-child{color:var(--sub)}
 .kv b{text-align:right}
@@ -156,7 +156,6 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
   <h2>現在可以租</h2>
   <div class="filters" id="cats"></div>
   <div class="grid" id="cards"></div>
-  <p class="sample" style="text-align:left">示範資料</p>
 </div></section>
 
 <style>
@@ -177,7 +176,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
     <h2>家電放著不用？<br>租給同學賺零用錢</h2>
     <p class="lede" style="color:var(--ink);font-size:19px">拍照上架，有人租就有零用錢。</p>
     <div class="cta"><button class="btn" id="listBtn">我要上架</button></div>
-    <p class="note" id="listMsg" role="status"></p>
+    
   </div>
   <div class="earn" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center">
     <div><div class="ic" style="width:72px;height:72px;margin:0 auto;border-radius:18px;background:var(--orgp);display:grid;place-items:center"><svg viewBox="0 0 48 48" width="40" height="40"><rect x="6" y="12" width="36" height="26" rx="6" fill="var(--ink)"/><circle cx="24" cy="25" r="8" fill="var(--orgp)"/><circle cx="24" cy="25" r="4" fill="var(--ink)"/><rect x="14" y="8" width="10" height="6" rx="2" fill="var(--ink)"/></svg></div><div style="margin-top:6px;font-weight:700">拍照上架</div></div>
@@ -206,13 +205,48 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
 </div></section>
 
 <style>
+.ov{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;place-items:center;z-index:20;padding:16px}
+.ov.on{display:grid}
+.mod{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(100%,420px);max-height:90vh;overflow-y:auto}
+.mod h3{font-size:22px;margin-bottom:12px}
+.mod label{display:block;font-weight:700;margin:14px 0 6px}
+.mod input[type=text],.mod input[inputmode]{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kinds button{min-height:72px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:13px;padding:6px}
+.kinds button span{width:34px;height:34px;display:grid;place-items:center}
+.kinds button.on{border:2px solid var(--teal);background:var(--tealp)}
+.mod label.photo{display:grid;place-items:center;height:130px;border-radius:16px;border:2px dashed var(--line);cursor:pointer;color:var(--sub);overflow:hidden;background:var(--bg)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.mrow{display:flex;gap:10px;margin-top:18px}
+.mrow .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 20px;border-radius:999px;font-weight:700;z-index:30;display:none}
+.toast.on{display:block}
+.ph{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="mod">
+  <h3 id="mT">上架你的家電</h3>
+  <label>是什麼家電？</label>
+  <div class="kinds" id="kinds"></div>
+  <label for="nm" id="nmL">取個名字</label>
+  <input type="text" id="nm" placeholder="例如：九成新氣炸鍋" maxlength="20">
+  <div id="oth" hidden><label for="pr">大概多少錢買的？</label><input type="text" id="pr" inputmode="numeric" placeholder="例如：1500"></div>
+  <label for="pf">放一張照片（可不放）</label>
+  <label class="photo" for="pf" id="pv" style="margin:0;font-weight:400">點這裡選照片</label>
+  <input type="file" id="pf" accept="image/*" hidden>
+  <p class="note" id="depN">租金 80 元 / 3 天，押金依家電種類自動設定。</p>
+  <p class="note" id="err" style="color:#e5484d" role="alert"></p>
+  <div class="mrow"><button class="btn alt" id="mX">取消</button><button class="btn" id="mOk">上架</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
 footer{background:var(--deep);color:#f4ede2}
 footer .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 footer p{margin:0;color:#c9bfb2;font-size:14px}
 </style>
 <footer class="band"><div class="wrap">
   <span class="logo">租</span>
-  <div><b>學生共享家電租借平台</b><p>第一組提案原型・示範資料</p></div>
+  <div><b>學生共享家電租借平台</b><p>部分家電與距離為示範資料</p></div>
 </div></footer>
 
 <script>
@@ -224,6 +258,13 @@ vac:'<svg viewBox="0 0 64 64" width="70%" height="70%"><path d="M42 6 26 46" str
 fan:'<svg viewBox="0 0 64 64" width="70%" height="70%"><circle cx="32" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 24c-2-10 6-12 8-6s-6 6-8 6zm0 0c8 6 2 12-3 9s1-9 3-9zm0 0c-9 3-10-5-5-8s5 7 5 8z" fill="var(--org)"/><rect x="30" y="42" width="4" height="12" fill="currentColor"/><rect x="18" y="54" width="28" height="5" rx="2.5" fill="currentColor"/></svg>',
 dehum:'<svg viewBox="0 0 64 64" width="70%" height="70%"><rect x="14" y="6" width="36" height="52" rx="8" fill="currentColor"/><rect x="20" y="12" width="24" height="10" rx="3" fill="var(--orgp)"/><path d="M32 30c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z" fill="var(--org)"/></svg>',
 dryer:'<svg viewBox="0 0 64 64" width="70%" height="70%"><path d="M10 22a14 14 0 0 1 14-14h20a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H24a14 14 0 0 1-14-12z" fill="currentColor"/><circle cx="24" cy="22" r="6" fill="var(--org)"/><path d="M30 34h10l-4 24h-6z" fill="currentColor"/></svg>'};
+Object.assign(IC,{
+cooker:'<svg viewBox="0 0 64 64" width="70%" height="70%"><rect x="10" y="20" width="44" height="34" rx="10" fill="currentColor"/><path d="M14 22c0-8 8-12 18-12s18 4 18 12z" fill="currentColor"/><rect x="26" y="6" width="12" height="6" rx="3" fill="var(--org)"/><rect x="22" y="36" width="20" height="6" rx="3" fill="var(--orgp)"/></svg>',
+kettle:'<svg viewBox="0 0 64 64" width="70%" height="70%"><path d="M16 22h28l4 30H12z" fill="currentColor"/><path d="M44 26c8 0 10 4 10 10s-4 10-8 10" stroke="currentColor" stroke-width="5" fill="none"/><rect x="18" y="14" width="24" height="8" rx="4" fill="var(--org)"/><rect x="10" y="52" width="40" height="5" rx="2.5" fill="currentColor"/></svg>',
+micro:'<svg viewBox="0 0 64 64" width="70%" height="70%"><rect x="6" y="14" width="52" height="36" rx="6" fill="currentColor"/><rect x="12" y="20" width="30" height="24" rx="3" fill="var(--orgp)"/><circle cx="50" cy="26" r="3" fill="var(--org)"/><circle cx="50" cy="36" r="3" fill="var(--org)"/></svg>',
+heater:'<svg viewBox="0 0 64 64" width="70%" height="70%"><rect x="12" y="10" width="40" height="42" rx="8" fill="currentColor"/><path d="M20 20h24M20 28h24M20 36h24" stroke="var(--org)" stroke-width="4" stroke-linecap="round"/><rect x="16" y="52" width="8" height="6" rx="2" fill="currentColor"/><rect x="40" y="52" width="8" height="6" rx="2" fill="currentColor"/></svg>',
+blender:'<svg viewBox="0 0 64 64" width="70%" height="70%"><path d="M18 8h28l-4 28H22z" fill="var(--orgp)" stroke="currentColor" stroke-width="4"/><rect x="18" y="38" width="28" height="18" rx="5" fill="currentColor"/><circle cx="32" cy="47" r="4" fill="var(--org)"/></svg>',
+other:'<svg viewBox="0 0 64 64" width="70%" height="70%"><rect x="20" y="8" width="24" height="26" rx="8" fill="currentColor"/><rect x="25" y="2" width="4" height="10" rx="2" fill="currentColor"/><rect x="35" y="2" width="4" height="10" rx="2" fill="currentColor"/><path d="M32 34v12c0 6-6 10-12 10" stroke="var(--org)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'});
 const ITEMS=[
 {id:'i1',k:'iron',cat:'衣物',name:'蒸氣熨斗',m:750,dep:300,dist:'約 300 公尺',who:'會計系大三'},
 {id:'i2',k:'fryer',cat:'廚房',name:'氣炸鍋 4L',m:1200,dep:500,dist:'約 600 公尺',who:'經濟系大二'},
@@ -231,7 +272,14 @@ const ITEMS=[
 {id:'i4',k:'dehum',cat:'清潔',name:'除濕機 6L',m:2500,dep:1000,dist:'約 800 公尺',who:'英文系大三'},
 {id:'i5',k:'fan',cat:'季節',name:'電風扇',m:900,dep:350,dist:'約 400 公尺',who:'企管系大二'},
 {id:'i6',k:'dryer',cat:'衣物',name:'大風量吹風機',m:800,dep:300,dist:'約 500 公尺',who:'建築系大四'}];
-const CATS=['全部','衣物','廚房','清潔','季節'];
+const CATS=['全部','衣物','廚房','清潔','季節','其他'];
+const KINDS=[{k:'iron',n:'熨斗',cat:'衣物',dep:300},{k:'dryer',n:'吹風機',cat:'衣物',dep:300},{k:'fryer',n:'氣炸鍋',cat:'廚房',dep:500},{k:'cooker',n:'電鍋',cat:'廚房',dep:500},{k:'kettle',n:'快煮壺',cat:'廚房',dep:200},{k:'micro',n:'微波爐',cat:'廚房',dep:800},{k:'blender',n:'果汁機',cat:'廚房',dep:400},{k:'vac',n:'吸塵器',cat:'清潔',dep:600},{k:'dehum',n:'除濕機',cat:'清潔',dep:1000},{k:'fan',n:'電風扇',cat:'季節',dep:350},{k:'heater',n:'電暖器',cat:'季節',dep:600},{k:'other',n:'其他',cat:'其他',dep:0}];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic=(x,big)=>x.img&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.img)?`<img class="ph" src="${x.img}" alt="">`:(big?IC[x.k].replace('70%','46%').replace('70%','46%'):IC[x.k]);
+const MINE_KEY='rental-mine-v1';
+let mine=[];try{mine=JSON.parse(localStorage.getItem(MINE_KEY)||'[]')}catch(e){mine=[]}
+const allItems=()=>[...mine,...ITEMS];
+
 const RENT=80;
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('zh-TW');
@@ -243,17 +291,17 @@ const T=['找家電','租借','面交','歸還','完成'];
 let S={step:0,cat:'全部',q:'',item:'i2',day:0,prog:0,stars:0,rated:false,price:1200,uses:2,lItem:'i2',lTimes:8};
 
 const scrHtml=()=>{
-  const it=ITEMS.find(x=>x.id===S.item)||ITEMS[0];
+  const it=allItems().find(x=>x.id===S.item)||ITEMS[0];
   const top=`<div class="notch"></div><div class="top">${S.step>0?'<button class="back" id="back" aria-label="上一步">‹</button>':'<span class="logo" style="width:34px;height:34px;font-size:18px;border-radius:10px">租</span>'}<b>${T[S.step]}</b></div><div class="steps">${T.map((_,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div>`;
   let b='',f='';
   if(S.step===0){
-    const list=ITEMS.filter(x=>(S.cat==='全部'||x.cat===S.cat)&&(!S.q||x.name.includes(S.q)));
+    const list=allItems().filter(x=>(S.cat==='全部'||x.cat===S.cat)&&(!S.q||x.name.includes(S.q)));
     b=`<div class="search"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><input id="q" placeholder="想租什麼？例如：氣炸鍋" value="${S.q.replace(/"/g,'&quot;')}" aria-label="搜尋家電"></div>
     <div class="chips">${CATS.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-cat="${c}">${c}</button>`).join('')}</div>
-    ${list.map(x=>`<button class="item" data-item="${x.id}"><span class="ic">${IC[x.k]}</span><span><b>${x.name}</b><small>${x.dist}・押金 ${fmt(x.dep)} 元</small></span><span class="p">${RENT} 元<small>/3 天</small></span></button>`).join('')||'<p class="note center">找不到符合的家電，換個關鍵字試試。</p>'}
-    <p class="sample">示範資料</p>`;
+    ${list.map(x=>`<button class="item" data-item="${x.id}"><span class="ic">${pic(x)}</span><span><b>${x.name}</b><small>${x.dist}・押金 ${fmt(x.dep)} 元</small></span><span class="p">${RENT} 元<small>/3 天</small></span></button>`).join('')||'<p class="note center">找不到符合的家電，換個關鍵字試試。</p>'}
+    `;
   }else if(S.step===1){
-    b=`<div class="big">${IC[it.k].replace('70%','46%').replace('70%','46%')}</div>
+    b=`<div class="big">${pic(it,true)}</div>
     <h3 style="font-size:22px;margin-top:12px">${it.name}</h3>
     <div class="kv"><span>租金</span><b>${RENT} 元 / 3 天</b></div>
     <div class="kv"><span>押金</span><b>${fmt(it.dep)} 元，還完就退</b></div>
@@ -269,7 +317,7 @@ const scrHtml=()=>{
   }else if(S.step===3){
     const done=S.prog>=100;
     b=`<p style="margin:4px 0 10px">錄一段家電正常開機的影片，就完成歸還。</p>
-    <div class="cam"><span class="rec"><i></i>REC</span><span style="width:96px;height:96px;color:#fff;display:grid;place-items:center">${IC[it.k]}</span></div>
+    <div class="cam"><span class="rec"><i></i>REC</span><span style="width:96px;height:96px;color:#fff;display:grid;place-items:center">${pic(it)}</span></div>
     <div class="prog"><i id="pb" style="width:${S.prog}%"></i></div>
     <p class="note center" id="pt">${done?'影片上傳好了':S.prog>0?'上傳中…':''}</p>`;
     f=`<button class="btn" id="up" ${S.prog>0?'disabled':''}>錄影並歸還</button>`;
@@ -309,17 +357,52 @@ $('phoneCol').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.va
 // catalogue cards
 const drawCats=()=>{
   $('cats').innerHTML=CATS.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-c="${c}">${c}</button>`).join('');
-  const list=ITEMS.filter(x=>S.cat==='全部'||x.cat===S.cat);
-  $('cards').innerHTML=list.map(x=>`<div class="card"><span class="ic">${IC[x.k]}</span><div><h3>${x.name}</h3><div class="meta">${x.dist}</div><div class="pr">${RENT} 元 / 3 天</div><button data-rent="${x.id}">我要租</button></div></div>`).join('');
+  const list=allItems().filter(x=>S.cat==='全部'||x.cat===S.cat);
+  $('cards').innerHTML=list.map(x=>`<div class="card"><span class="ic">${pic(x)}</span><div><h3>${x.name}</h3><div class="meta">${x.dist}</div><div class="pr">${RENT} 元 / 3 天</div><button data-rent="${x.id}">我要租</button></div></div>`).join('');
 };
 $('cats').addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t){S.cat=t.dataset.c;drawCats();if(S.step===0)draw();}});
 $('cards').addEventListener('click',e=>{const t=e.target.closest('[data-rent]');if(t){S.item=t.dataset.rent;S.day=0;S.prog=0;S.stars=0;S.rated=false;go(1);$('top').scrollIntoView();}});
 
-$('listBtn').addEventListener('click',()=>{$('listMsg').textContent='這是原型示範，上架功能之後開放。';});
+let pick=2,img='';
+const drawKinds=()=>{$('kinds').innerHTML=KINDS.map((k,i)=>`<button type="button" data-k="${i}" class="${i===pick?'on':''}"><span>${IC[k.k]}</span>${k.n}</button>`).join('');
+  const o=KINDS[pick].k==='other';$('oth').hidden=!o;$('nmL').textContent=o?'是什麼家電？':'取個名字';$('nm').placeholder=o?'例如：電熨斗燙衣板組':'例如：九成新'+KINDS[pick].n;
+  $('depN').textContent=o?'租金 80 元 / 3 天，押金約為你買的價格四成。':`租金 80 元 / 3 天，押金 ${KINDS[pick].dep} 元，還完就退。`;$('err').textContent='';};
+const openM=()=>{pick=2;img='';$('nm').value='';$('pr').value='';$('pf').value='';$('pv').textContent='點這裡選照片';drawKinds();$('ov').classList.add('on');$('nm').focus();};
+const closeM=()=>$('ov').classList.remove('on');
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200);};
+$('listBtn').addEventListener('click',openM);
+$('mX').addEventListener('click',closeM);
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeM();});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+['nm','pr'].forEach(i=>$(i).addEventListener('input',()=>{$('err').textContent='';}));
+$('kinds').addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){pick=+t.dataset.k;drawKinds();}});
+$('pf').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const im=new Image(),u=URL.createObjectURL(f);
+  im.onload=()=>{const c=document.createElement('canvas'),z=Math.min(1,360/Math.max(im.width,im.height));c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);$('pv').innerHTML=`<img src="${img}" alt="已選照片">`;};
+  im.src=u;
+});
+$('mOk').addEventListener('click',()=>{
+  const k=KINDS[pick],o=k.k==='other',raw=$('nm').value.trim();
+  let dep=k.dep;
+  if(o){
+    const p=parseInt($('pr').value.replace(/[^0-9]/g,''),10);
+    if(!raw){$('err').textContent='請輸入是什麼家電';$('nm').focus();return;}
+    if(!p){$('err').textContent='請輸入大概多少錢買的';$('pr').focus();return;}
+    dep=Math.max(100,Math.round(p*0.4/50)*50);
+  }
+  const nm=esc(raw||k.n);
+  mine.unshift({id:'m'+Date.now(),k:k.k,cat:k.cat,name:nm,m:0,dep,dist:'你上架的',who:'你',img});
+  try{localStorage.setItem(MINE_KEY,JSON.stringify(mine))}catch(e){}
+  closeM();S.cat='全部';S.q='';drawCats();if(S.step===0)draw();
+  toast('上架成功！已出現在可租清單');
+  $('find').scrollIntoView();
+});
 
-function save(){window.claude?.hot?.snapshot?.(()=>({...S,prog:S.prog>=100?100:0}));}
+
+function save(){window.claude?.hot?.snapshot?.(()=>({...S,mine,prog:S.prog>=100?100:0}));}
 const start=d=>{
-  if(d&&typeof d==='object')Object.assign(S,d);
+  if(d&&typeof d==='object'){if(Array.isArray(d.mine)&&!mine.length)mine=d.mine;delete d.mine;Object.assign(S,d);}
   draw();drawCats();
 };
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
